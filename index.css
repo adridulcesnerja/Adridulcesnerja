@@ -1,0 +1,100 @@
+Now the frontend - I'll create everything in a single App.js for efficiency:
+Action: file_editor create /app/frontend/src/index.css --file-text "@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream: #FFF6E6;
+  --cream-2: #FFEED4;
+  --berry: #D6336C;
+  --berry-dark: #A12150;
+  --lemon: #FFD43B;
+  --mint: #51CF66;
+  --plum: #2B1A3D;
+  --plum-soft: #4B335F;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--plum);
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(214,51,108,0.08) 0, transparent 35%),
+    radial-gradient(circle at 90% 20%, rgba(255,212,59,0.12) 0, transparent 35%),
+    radial-gradient(circle at 50% 90%, rgba(81,207,102,0.08) 0, transparent 40%);
+}
+
+.font-display { font-family: 'Fraunces', 'Playfair Display', Georgia, serif; font-optical-sizing: auto; }
+
+::selection { background: var(--lemon); color: var(--plum); }
+
+.btn-primary {
+  background: var(--berry);
+  color: white;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: 0 6px 0 var(--berry-dark);
+}
+.btn-primary:hover { background: var(--berry-dark); transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(3px); box-shadow: 0 3px 0 var(--berry-dark); }
+
+.btn-ghost {
+  background: white;
+  color: var(--plum);
+  border: 2px solid var(--plum);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+.btn-ghost:hover { background: var(--lemon); transform: translateY(-1px); }
+
+.card-product {
+  background: white;
+  border: 2px solid var(--plum);
+  border-radius: 22px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+.card-product:hover { transform: translateY(-4px) rotate(-0.4deg); box-shadow: 8px 8px 0 var(--plum); }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: white; border: 2px solid var(--plum);
+  border-radius: 999px; padding: 6px 14px;
+  font-weight: 600; cursor: pointer; transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.chip:hover { background: var(--lemon); }
+.chip.active { background: var(--berry); color: white; border-color: var(--berry); }
+
+.bouncing { animation: bounce 1.6s ease-in-out infinite; }
+@keyframes bounce {
+  0%,100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+.fade-in { animation: fade 0.5s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+.scroll-x { scrollbar-width: thin; }
+.scroll-x::-webkit-scrollbar { height: 6px; }
+.scroll-x::-webkit-scrollbar-thumb { background: var(--plum); border-radius: 999px; }
+"
+Observation: Overwrite successful: /app/frontend/src/index.css
